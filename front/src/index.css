@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { @apply m-0 h-full; }
+  body { @apply bg-painel font-sans text-texto; }
+}
+
+
+.leaflet-container img,
+.leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; }
+.leaflet-container { background: #14181c; font-family: inherit; }
