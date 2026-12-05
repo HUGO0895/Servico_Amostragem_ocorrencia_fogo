@@ -133,3 +133,15 @@ as chamadas `/api/*` para o Flask (veja `vite.config.js`).
 - Aba lateral com totais, ordenação (início, FRP, nº de focos, área, duração) e detalhes de
   cada incêndio, sem precisar clicar no mapa. Clicar na lista aproxima o mapa do incêndio, e
   clicar no mapa seleciona o incêndio na lista.
+
+---
+
+## 5. Modelagem do banco de dados
+
+### Modelo conceitual
+
+![Modelo conceitual](modelagem/Banco_Ic.png)
+
+### Modelo lógico
+
+![Modelo lógico](modelagem/Logico_ic.png)
