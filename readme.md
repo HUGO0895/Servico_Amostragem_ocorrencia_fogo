@@ -3,7 +3,8 @@
 MVP de um serviço de consulta de ocorrências de fogo no Brasil. Em vez de tratar cada
 **foco de calor** como um ponto isolado (e contar pontos), o projeto propõe uma nova
 representação: o **incêndio**, um polígono que agrupa focos próximos no espaço e no
-tempo e traz atributos próprios (início, fim, duração, número de focos, FRP e área).
+tempo e traz atributos próprios (início, fim, duração, número de focos, FRP, médias de
+precipitação, dias sem chuva e risco de fogo, e área).
 
 - **Recorte do MVP:** município de **Lábrea (AM)**, mês de **outubro de 2026**.
 - **Fonte dos dados:** [INPE – Portal de Queimadas](https://data.inpe.br/queimadas/) (focos de calor, CSV mensal).
@@ -40,11 +41,14 @@ Os valores dos limites ficam em `app/src/config.py`.
 
 | Atributo | Descrição |
 |---|---|
-| `evento_id` | Identificador do incêndio |
+| `incendio_id` | Identificador do incêndio |
 | `inicio` / `fim` | Primeira e última detecção |
-| `duracao_h` | Fim menos início, em horas |
+| `duracao` | Fim menos início, em horas |
 | `n_focos` | Quantidade de focos agrupados |
-| `frp_total` / `frp_max` | Soma e máximo da potência radiativa do fogo (MW) |
+| `frp_total` / `frp_medio` | Soma e média da potência radiativa do fogo (MW) |
+| `precipitacao_media` | Média da precipitação dos focos |
+| `n_dias_sem_chuva_media` | Média do número de dias sem chuva dos focos |
+| `risco_fogo_medio` | Média do risco de fogo dos focos |
 | `area_km2` | Área do polígono (área de influência) |
 
 ---
@@ -140,7 +144,7 @@ as chamadas `/api/*` para o Flask (veja `vite.config.js`).
 
 ### Modelo conceitual
 
-![Modelo conceitual](modelagem/Banco_Ic.png)
+![Modelo conceitual](modelagem/Conceitual_1.png)
 
 ### Modelo lógico
 

@@ -8,8 +8,6 @@ def fornecerIncendio():
     caminho = Path(__file__).resolve().parents[1] / "dados" / "focos_fabrea_amazonas_202610.csv"
 
     df = pd.read_csv(caminho, sep=";", encoding="utf-8-sig")
-   
-    df = df.rename(columns={"evento_id": "incendio_id"})
     df["data_hora_gmt"] = pd.to_datetime(df["data_hora_gmt"])
 
     g = geo.GeoDataFrame(
