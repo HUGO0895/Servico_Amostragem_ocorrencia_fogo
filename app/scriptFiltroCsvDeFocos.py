@@ -34,6 +34,6 @@ while True:
         break
     rotulo = novo
 
-v["evento_id"] = pd.factorize(rotulo)[0] + 1
-v = v.sort_values(["evento_id", "data_hora_gmt"])
+v["incendio_id"] = pd.factorize(rotulo)[0] + 1
+v = v.sort_values(["incendio_id", "data_hora_gmt"])
 v.to_csv("./dados/focos_filtrados_202610.csv", index=False, sep=";", encoding="utf-8-sig")

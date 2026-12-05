@@ -4,10 +4,12 @@ from pathlib import Path
 from config import CRS_MAPA, CRS_METROS, DISTANCIA_MAXIMA_METROS
 
 
-def fornecerEvento():
+def fornecerIncendio():
     caminho = Path(__file__).resolve().parents[1] / "dados" / "focos_fabrea_amazonas_202610.csv"
 
     df = pd.read_csv(caminho, sep=";", encoding="utf-8-sig")
+   
+    df = df.rename(columns={"evento_id": "incendio_id"})
     df["data_hora_gmt"] = pd.to_datetime(df["data_hora_gmt"])
 
     g = geo.GeoDataFrame(
@@ -16,23 +18,31 @@ def fornecerEvento():
         crs=CRS_MAPA,
     ).to_crs(CRS_METROS)
 
-    resumo = df.groupby("evento_id").agg(
+    resumo = df.groupby("incendio_id").agg(
         inicio=("data_hora_gmt", "min"),
         fim=("data_hora_gmt", "max"),
         n_focos=("frp", "size"),
+        precipitacao_media=("precipitacao", "mean"),
+        frp_medio=("frp", "mean"),
         frp_total=("frp", "sum"),
-        frp_max=("frp", "max"),
+        n_dias_sem_chuva_media=("numero_dias_sem_chuva","mean"),
+        risco_fogo_medio=("risco_fogo","mean")
+
     )
-    resumo["duracao_h"] = (resumo["fim"] - resumo["inicio"]).dt.total_seconds() / 3600
+    resumo["duracao"] = (resumo["fim"] - resumo["inicio"]).dt.total_seconds() / 3600  # em horas
     resumo["inicio"] = resumo["inicio"].astype(str)
     resumo["fim"] = resumo["fim"].astype(str)
 
-    eventos = (
-        g[["evento_id", "geometry"]]
+    incendios = (
+        g[["incendio_id", "geometry"]]
         .assign(geometry=g.buffer(DISTANCIA_MAXIMA_METROS / 2))
-        .dissolve(by="evento_id")
+        .dissolve(by="incendio_id")
     )
-    eventos["area_km2"] = eventos.area / 1e6
+    incendios["area_km2"] = incendios.area / 1e6
 
-    eventos = eventos.join(resumo).reset_index().to_crs(CRS_MAPA)
-    return eventos.to_json()
+    incendios = (
+        incendios.join(resumo)
+        .reset_index()
+        .to_crs(CRS_MAPA)
+    )
+    return incendios.to_json()

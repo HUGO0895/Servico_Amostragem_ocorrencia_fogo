@@ -1,10 +1,10 @@
 from flask import Flask,render_template,Response
-from fornecer_evento_fogo import fornecerEvento
+from fornecer_incendio import fornecerIncendio
 app=Flask(__name__)
 
 @app.route("/api/eventos")
 def eventos():
-    return fornecerEvento()
+    return fornecerIncendio()
 
 
 

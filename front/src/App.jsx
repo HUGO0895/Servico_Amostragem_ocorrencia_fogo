@@ -37,7 +37,8 @@ export default function App() {
   }, []);
 
   const props = eventos ? eventos.features.map((f) => f.properties) : [];
-  const soma = (k) => props.reduce((s, p) => s + p[k], 0);
+  const soma = (k) => props.reduce((s, p) => s + (p[k] || 0), 0);
+  const temFocos = props.some((p) => p.n_focos != null);
 
  
   const escolherNaLista = (id) => {
@@ -61,7 +62,10 @@ export default function App() {
 
         <div className="grid grid-cols-3 border-b border-linha">
           <Total valor={eventos ? fmt(props.length) : "–"} rotulo="Incêndios" />
-          <Total valor={eventos ? fmt(soma("n_focos")) : "–"} rotulo="Focos" />
+          <Total
+            valor={eventos ? fmt(soma(temFocos ? "n_focos" : "frp_total")) : "–"}
+            rotulo={temFocos ? "Focos" : "MW (FRP)"}
+          />
           <Total valor={eventos ? fmt(soma("area_km2"), 1) : "–"} rotulo="Km²" />
         </div>
 

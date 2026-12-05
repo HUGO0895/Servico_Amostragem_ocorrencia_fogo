@@ -171,7 +171,7 @@ function Camera({ limite, eventos, foco, onVisao }) {
       mapa.fitBounds(L.geoJSON(limite).getBounds());
       return;
     }
-    const f = eventos?.features.find((x) => x.properties.evento_id === foco.id);
+    const f = eventos?.features.find((x) => x.properties.incendio_id === foco.id);
     if (f) mapa.fitBounds(L.geoJSON(f).getBounds(), { maxZoom: 12, padding: [60, 60] });
   }, [foco]);
 
@@ -222,7 +222,7 @@ export default function Mapa({ limite, eventos, selecionado, hover, foco, onEsco
       <Vizinhos dados={vizinhos} visao={visao} />
 
       {eventos && eventos.features.map((f) => {
-        const id = f.properties.evento_id;
+        const id = f.properties.incendio_id;
         return (
           <GeoJSON
             key={id}
@@ -231,7 +231,7 @@ export default function Mapa({ limite, eventos, selecionado, hover, foco, onEsco
             style={() => estiloDe(id)}
             eventHandlers={{ click: () => onEscolher(id) }}
           >
-            <Tooltip sticky>Incêndio{id}</Tooltip>
+            <Tooltip sticky>Incêndio {id}</Tooltip>
           </GeoJSON>
         );
       })}
