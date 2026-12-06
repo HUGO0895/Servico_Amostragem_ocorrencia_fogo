@@ -27,7 +27,7 @@ def fornecerIncendio():
         risco_fogo_medio=("risco_fogo","mean")
 
     )
-    resumo["duracao"] = (resumo["fim"] - resumo["inicio"]).dt.total_seconds() / 3600  # em horas
+    resumo["duracao"] = (resumo["fim"] - resumo["inicio"]).dt.total_seconds() / 3600  
     resumo["inicio"] = resumo["inicio"].astype(str)
     resumo["fim"] = resumo["fim"].astype(str)
 

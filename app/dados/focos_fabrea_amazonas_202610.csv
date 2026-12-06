@@ -1,4 +1,4 @@
-﻿id;lat;lon;data_hora_gmt;satelite;municipio;estado;pais;municipio_id;estado_id;pais_id;numero_dias_sem_chuva;precipitacao;risco_fogo;bioma;frp;evento_id
+﻿id;lat;lon;data_hora_gmt;satelite;municipio;estado;pais;municipio_id;estado_id;pais_id;numero_dias_sem_chuva;precipitacao;risco_fogo;bioma;frp;incendio_id
 79516eeb-5260-3a5a-b7fe-7d10f8ae6616;-8.5554;-66.9945;2026-10-01 00:00:00;GOES-19;LÁBREA;AMAZONAS;Brasil;1302405;13;33;0.0;1.26;0.13;Amazônia;69.0;1
 01411c11-87b7-3d5e-a866-91d6d75f251d;-8.5554;-66.9945;2026-10-01 00:10:00;GOES-19;LÁBREA;AMAZONAS;Brasil;1302405;13;33;0.0;1.26;0.13;Amazônia;76.1;1
 9b71976b-76f9-3b6d-b398-8b5d4b59c52a;-8.5554;-66.9945;2026-10-01 00:20:00;GOES-19;LÁBREA;AMAZONAS;Brasil;1302405;13;33;0.0;1.26;0.13;Amazônia;78.8;1
