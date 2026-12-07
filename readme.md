@@ -144,7 +144,7 @@ as chamadas `/api/*` para o Flask (veja `vite.config.js`).
 
 ### Modelo conceitual
 
-![Modelo conceitual](modelagem/Conceitual_1.png)
+![Modelo conceitual](modelagem/Conceitual_1_.png)
 
 ### Modelo lógico
 
